@@ -1,0 +1,42 @@
+# Ask for the player's name
+name = input("What's your name, adventurer? ")
+
+# Welcome message
+print(f"Welcome, {name}, to the mystic dungeon!")
+
+# Initialize variables
+has_sword = False  # Player doesn't have the sword yet
+
+# First choice: left or right door
+door = input("You see two doors. Choose 'left' or 'right': ").lower()
+
+# If the player chooses the left door
+if door == "left":
+    print("You enter an empty room.")
+    action = input("Do you want to look around? (yes/no): ").lower()
+    if action == "yes":
+        print("You find a shiny sword lying on the ground.")
+        take = input("Do you want to take it? (yes/no): ").lower()
+        if take == "yes":
+            has_sword = True
+            print("You pick up the sword. It feels powerful.")
+        else:
+            print("You leave the sword behind.")
+    else:
+        print("You ignore the surroundings and stay still.")
+
+    # Return to the main room
+    print("You return to the main room and open the right door.")
+    door = "right"
+
+# If the player chooses the right door (or returns to it)
+if door == "right":
+    print("A giant dragon appears before you!")
+    fight = input("Do you want to fight it? (yes/no): ").lower()
+    if fight == "yes":
+        if has_sword:
+            print("With your sword, you defeat the dragon! Victory!")
+        else:
+            print("You have no weapon... The dragon eats you. Game over.")
+    else:
+        print("You flee from the dragon and leave the dungeon. Game over.")
